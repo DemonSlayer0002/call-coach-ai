@@ -4,7 +4,7 @@ A focused automotive sales-coaching and spoken-practice demo, forked from [ZeroG
 
 ## Run
 
-Use Node.js 22.9 or newer:
+Use Node.js 22.22.2 or later in the 22.x line, 24.15.0 or later in the 24.x line, or 26 and above.
 
 ```sh
 cp .env.example .env
