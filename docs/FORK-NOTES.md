@@ -10,7 +10,7 @@ This remains an advisory assistant. Its recommendations do not change CRM data, 
 
 ## Run locally
 
-Use Node 22.9 or newer. Copy `.env.example` to `.env`, supply a TypeSafe key, and run `npm start`. The browser version needs no npm dependency install; its speech worker fetches the configured Transformers.js runtime and model when used. The Electron and server-side speech paths need their optional/dev packages.
+Use a Node version matching `package.json`. The native build tools require Node 22.22.2 or later in the 22.x line, 24.15.0 or later in the 24.x line, or 26 and above. Copy `.env.example` to `.env`, supply a TypeSafe key, and run `npm start`. The browser version needs no npm dependency install; its speech worker fetches the configured Transformers.js runtime and model when used. The Electron and server-side speech paths need their optional/dev packages.
 
 The local server binds to `127.0.0.1` by default. `.env` is ignored by Git. The configured provider key stays on the server; it is not served to the browser. The current workstation uses a private file with mode 0600. Never paste a provider key into committed files.
 
@@ -53,3 +53,16 @@ The initial browser recognizer did not work in the user's browser; the previous 
 GPU requests have a six-second ceiling inside a 45-second overall recognition budget. Busy admission falls back immediately with a two-second cooldown; failures use a 30-second cooldown. Metadata reports the actual backend and measured speech time separately from Jev time. Configuration accepts only loopback provider URLs. The primary inference retains the native worker's Turbo/int8-float16/beam-5 quality settings.
 
 `docs/gpu-speech-benchmark.json` records three warm synthetic trials: 282–300 ms of inference and 517–631 ms including the connection, for 12.8 seconds of speech. The first cold inference was 10.77 seconds; warm timing must not be presented as a cold-start or live-microphone guarantee. `docs/voiceclaude-smoke.json` records the actual browser-client/PCM/HTTP path with browser workers disabled. Refresh the page after changing recognition backend.
+
+## Checking a Windows x64 package
+
+Use a separate build directory. A normal install on Linux selects Linux binaries for Sharp, even when the packager targets Windows. For a Windows x64 cross-build, install the target's optional dependencies before packaging.
+
+```sh
+npm ci --ignore-scripts --os=win32 --cpu=x64 --include=optional
+npm run dist -- --x64 --publish never
+```
+
+Check the unpacked application's `resources/app/node_modules` directory for the Sharp Windows x64 binding and libvips DLLs under `@img/sharp-win32-x64/lib`, plus the Windows x64 ONNX binding and DLL under `onnxruntime-node/bin`. Verify launch and speech on Windows before distributing either build.
+
+The builder's archive reader and the native rebuild tool both need a compatible version of tar. Keep the override on the builder scoped. The node-gyp version selected under Electron Rebuild uses the current tar input API. Verify header download and extraction when updating either dependency.

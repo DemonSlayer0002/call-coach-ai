@@ -17,11 +17,11 @@
     "eval:practice": "node --env-file-if-exists=.env tools/eval-practice.mjs --live"
   },
   "engines": {
-    "node": ">=22.9.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "devDependencies": {
-    "electron": "^33.4.11",
-    "electron-builder": "^26.15.3"
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.1"
   },
   "author": "Call Coach",
   "optionalDependencies": {
@@ -77,6 +77,17 @@
     },
     "portable": {
       "artifactName": "CallCoach-${version}-portable.${ext}"
+    }
+  },
+  "overrides": {
+    "semver@7": "7.8.6",
+    "minimatch@9": "11.0.13",
+    "minimatch@10": "11.0.13",
+    "@electron/rebuild": {
+      "node-gyp": "13.2.0"
+    },
+    "app-builder-lib": {
+      "tar": "8.1.9"
     }
   }
 }
